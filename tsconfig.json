@@ -8,14 +8,15 @@
     "noImplicitReturns": true,
     "noImplicitOverride": true,
     "noFallthroughCasesInSwitch": true,
+    "noPropertyAccessFromIndexSignature": true,
     "noUncheckedIndexedAccess": true,
     "outDir": "./out",
     "downlevelIteration": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "importHelpers": true,
     "stripInternal": true,
     "useDefineForClassFields": false,
-    "isolatedModules": true
+    "isolatedModules": true,
   },
   "include": ["src"],
   "exclude": ["node_modules", "src/tests", "src/**/*.spec.ts"]
