@@ -1,6 +1,6 @@
 {
   "name": "@juulsgaard/ngx-store-service",
-  "version": "22.0.0",
+  "version": "22.0.1",
   "description": "A state management system for Javascript",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

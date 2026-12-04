@@ -82,7 +82,7 @@ export class BaseReducers {
   }
 
   /**
-   * Update an element in a list
+   * Add or replace an element in a list
    * Element is targeted based on ID
    * If the element doesn't exist then it's added to the end of the list
    */
@@ -92,16 +92,14 @@ export class BaseReducers {
 
       if (index < 0) return [...state, data] as TState;
 
-      const val = state[index];
-
       const newState = [...state];
-      newState.splice(index, 1, {...val, ...data});
+      newState.splice(index, 1, {...data});
       return newState as TState;
     };
   }
 
   /**
-   * Update an element in a list
+   * Add or replace an element in a list
    * Element is targeted based on given selector
    * If the element doesn't exist then it's added to the end of the list
    */
@@ -111,10 +109,8 @@ export class BaseReducers {
 
       if (index < 0) return [...state, data] as TState;
 
-      const val = state[index];
-
       const newState = [...state];
-      newState.splice(index, 1, {...val, ...data});
+      newState.splice(index, 1, {...data});
       return newState as TState;
     };
   }
