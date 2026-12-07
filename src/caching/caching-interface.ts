@@ -4,6 +4,7 @@ import {
 } from "rxjs";
 import {map} from "rxjs/operators";
 import {cache} from "@juulsgaard/rxjs-tools";
+import {isPromiseLike} from "@juulsgaard/ts-tools";
 
 export class CacheDatabaseContext {
 
@@ -161,7 +162,7 @@ class CacheTransaction {
       // Execute action
       map(trx => this.action(trx)),
       // Map result
-      switchMap(result => result instanceof Promise ? from(result) : of(result)),
+      switchMap(result => isPromiseLike(result) ? from(result) : of(result)),
       tap({
         // Cancel if the observable is unsubscribed from before completion
         unsubscribe: () => this.cancel(),

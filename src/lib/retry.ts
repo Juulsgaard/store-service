@@ -1,8 +1,9 @@
 import {from, isObservable, Observable, of, retry, switchMap, throwError, timer} from "rxjs";
 import {map} from "rxjs/operators";
+import {isPromiseLike} from "@juulsgaard/ts-tools";
 
 export function retryAction<TData>(
-  action: () => TData | Promise<TData> | Observable<TData>,
+  action: () => TData | PromiseLike<TData> | Observable<TData>,
   retries: number[],
   isCritical: (error: any) => boolean,
   logRetry?: (attempt: number, nextDelay: number) => void
@@ -12,7 +13,7 @@ export function retryAction<TData>(
       map(x => x()),
       switchMap(x => {
         if (isObservable(x)) return x;
-        if (x instanceof Promise) return from(x);
+        if (isPromiseLike(x)) return from(x);
         return of(x);
       }),
       retry({

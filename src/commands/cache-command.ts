@@ -53,7 +53,7 @@ export class CacheCommand<TState, TPayload, TData, TXPayload, TXData> extends Pa
 
   readonly anyLoading: Signal<boolean>;
   readonly anyLoaded: Signal<boolean>;
-  readonly anyError: Signal<Error|undefined>;
+  readonly anyError: Signal<Error | undefined>;
   readonly anyFailed: Signal<boolean>;
 
   constructor(
@@ -72,9 +72,9 @@ export class CacheCommand<TState, TPayload, TData, TXPayload, TXData> extends Pa
   }
 
   //<editor-fold desc="Request Load State">
-  anyLoadingById(payload: TPayload&TXPayload): Signal<boolean>;
+  anyLoadingById(payload: TPayload & TXPayload): Signal<boolean>;
   anyLoadingById(payload: TPayload, fallbackPayload: TXPayload): Signal<boolean>;
-  anyLoadingById(payload: TPayload | (TPayload&TXPayload), fallbackPayload?: TXPayload): Signal<boolean> {
+  anyLoadingById(payload: TPayload | (TPayload & TXPayload), fallbackPayload?: TXPayload): Signal<boolean> {
     const fallback = this.fallback;
 
     const cmdVal = this.loadingById(payload);
@@ -84,9 +84,9 @@ export class CacheCommand<TState, TPayload, TData, TXPayload, TXData> extends Pa
     return computed(() => cmdVal() || fallbackVal());
   }
 
-  anyLoadedById(payload: TPayload&TXPayload): Signal<boolean>;
+  anyLoadedById(payload: TPayload & TXPayload): Signal<boolean>;
   anyLoadedById(payload: TPayload, fallbackPayload: TXPayload): Signal<boolean>;
-  anyLoadedById(payload: TPayload | (TPayload&TXPayload), fallbackPayload?: TXPayload): Signal<boolean> {
+  anyLoadedById(payload: TPayload | (TPayload & TXPayload), fallbackPayload?: TXPayload): Signal<boolean> {
     const fallback = this.fallback;
 
     const cmdVal = this.loadedById(payload);
@@ -96,9 +96,9 @@ export class CacheCommand<TState, TPayload, TData, TXPayload, TXData> extends Pa
     return computed(() => cmdVal() || fallbackVal());
   }
 
-  anyErrorById(payload: TPayload&TXPayload): Signal<Error | undefined>;
+  anyErrorById(payload: TPayload & TXPayload): Signal<Error | undefined>;
   anyErrorById(payload: TPayload, fallbackPayload: TXPayload): Signal<Error | undefined>;
-  anyErrorById(payload: TPayload | (TPayload&TXPayload), fallbackPayload?: TXPayload): Signal<Error | undefined> {
+  anyErrorById(payload: TPayload | (TPayload & TXPayload), fallbackPayload?: TXPayload): Signal<Error | undefined> {
     const fallback = this.fallback;
 
     const cmdVal = this.errorById(payload);
@@ -108,9 +108,9 @@ export class CacheCommand<TState, TPayload, TData, TXPayload, TXData> extends Pa
     return computed(() => cmdVal() || fallbackVal());
   }
 
-  anyFailedById(payload: TPayload&TXPayload): Signal<boolean>;
+  anyFailedById(payload: TPayload & TXPayload): Signal<boolean>;
   anyFailedById(payload: TPayload, fallbackPayload: TXPayload): Signal<boolean>;
-  anyFailedById(payload: TPayload | (TPayload&TXPayload), fallbackPayload?: TXPayload): Signal<boolean> {
+  anyFailedById(payload: TPayload | (TPayload & TXPayload), fallbackPayload?: TXPayload): Signal<boolean> {
     const fallback = this.fallback;
 
     const cmdVal = this.failedById(payload);
@@ -119,6 +119,7 @@ export class CacheCommand<TState, TPayload, TData, TXPayload, TXData> extends Pa
     const fallbackVal = fallback.failedById(fallbackPayload ?? payload as TXPayload);
     return computed(() => cmdVal() || fallbackVal());
   }
+
   //</editor-fold>
 
   private valueIsValid(data: TData | undefined): data is TData {
@@ -170,7 +171,11 @@ export class CacheCommand<TState, TPayload, TData, TXPayload, TXData> extends Pa
     const cmdPayload = commandPayload ?? cachePayload as TXPayload;
     if (this.fallback) {
       if (!this.fallback.canEmit(cmdPayload)) {
-        return requestState.error<TData>(() => new ActionCancelledError(this, 'The fallback command cannot run', cmdPayload));
+        return requestState.error<TData>(() => new ActionCancelledError(
+          this,
+          'The fallback command cannot run',
+          cmdPayload
+        ));
       }
     }
 
@@ -184,8 +189,8 @@ export class CacheCommand<TState, TPayload, TData, TXPayload, TXData> extends Pa
     const absoluteAge = online ? !!this.options.onlineAbsoluteAge : !!this.options.offlineAbsoluteAge;
     //</editor-fold>
 
-    let state: IValueRequestState<TData|undefined> | undefined = undefined;
-    const output = requestState.writable<TData|TXData>(() => state?.cancel());
+    let state: IValueRequestState<TData | undefined> | undefined = undefined;
+    const output = requestState.writable<TData | TXData>({onCancel: () => state?.cancel()});
 
     //<editor-fold desc="Skip Cache">
 
@@ -229,7 +234,7 @@ export class CacheCommand<TState, TPayload, TData, TXPayload, TXData> extends Pa
      * @throws CacheCommandError - Throws error if invalid state is reached
      * @return state - Returns an error in failure states, true if the cache value should be used, and false if the fallback should be emitted
      */
-    const getBehaviour = (isValid: boolean): Error|boolean|undefined => {
+    const getBehaviour = (isValid: boolean): Error | boolean | undefined => {
 
       //<editor-fold desc="No Fallback">
       if (!this.fallback) {
@@ -252,7 +257,10 @@ export class CacheCommand<TState, TPayload, TData, TXPayload, TXData> extends Pa
 
           // If fallback is not valid, and cache wasn't valid, return error
           if (!isValid) {
-            return new CacheCommandError(`Concurrent fallback isn't offline, and no value found in cache`, cachePayload);
+            return new CacheCommandError(
+              `Concurrent fallback isn't offline, and no value found in cache`,
+              cachePayload
+            );
           }
 
           // If fallback isn't valid, but cache was, return cache value

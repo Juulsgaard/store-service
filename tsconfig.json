@@ -4,6 +4,7 @@
     "module": "es2022",
     "declaration": true,
     "forceConsistentCasingInFileNames": true,
+    "skipDefaultLibCheck": true,
     "strict": true,
     "noImplicitReturns": true,
     "noImplicitOverride": true,
@@ -11,12 +12,11 @@
     "noPropertyAccessFromIndexSignature": true,
     "noUncheckedIndexedAccess": true,
     "outDir": "./out",
-    "downlevelIteration": true,
     "moduleResolution": "bundler",
     "importHelpers": true,
     "stripInternal": true,
     "useDefineForClassFields": false,
-    "isolatedModules": true,
+    "isolatedModules": true
   },
   "include": ["src"],
   "exclude": ["node_modules", "src/tests", "src/**/*.spec.ts"]

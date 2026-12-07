@@ -171,13 +171,13 @@ importers:
         version: 22.2.1(@angular/compiler@22.2.1)(rxjs@7.8.2)(zone.js@0.15.0)
       '@juulsgaard/rxjs-tools':
         specifier: ~1.10.0
-        version: 1.10.0(@juulsgaard/ts-tools@1.9.1(typescript@6.0.3))(rxjs@7.8.2)(typescript@6.0.3)
+        version: 1.10.0(@juulsgaard/ts-tools@1.9.3(typescript@6.0.3))(rxjs@7.8.2)(typescript@6.0.3)
       '@juulsgaard/signal-tools':
-        specifier: ^22.0.0
-        version: 22.0.0(@angular/core@22.2.1(@angular/compiler@22.2.1)(rxjs@7.8.2)(zone.js@0.15.0))(@juulsgaard/rxjs-tools@1.10.0(@juulsgaard/ts-tools@1.9.1(typescript@6.0.3))(rxjs@7.8.2)(typescript@6.0.3))(@juulsgaard/ts-tools@1.9.1(typescript@6.0.3))(rxjs@7.8.2)(typescript@6.0.3)
+        specifier: ^22.1.5
+        version: 22.1.5(@angular/core@22.2.1(@angular/compiler@22.2.1)(rxjs@7.8.2)(zone.js@0.15.0))(@juulsgaard/rxjs-tools@1.10.0(@juulsgaard/ts-tools@1.9.3(typescript@6.0.3))(rxjs@7.8.2)(typescript@6.0.3))(@juulsgaard/ts-tools@1.9.3(typescript@6.0.3))(rxjs@7.8.2)(typescript@6.0.3)
       '@juulsgaard/ts-tools':
-        specifier: ~1.9.1
-        version: 1.9.1(typescript@6.0.3)
+        specifier: ~1.9.3
+        version: 1.9.3(typescript@6.0.3)
       tslib:
         specifier: ^2.8.1
         version: 2.8.1
@@ -863,17 +863,17 @@ packages:
       rxjs: ^7.8.2
       typescript: ~6.0.3
 
-  '@juulsgaard/signal-tools@22.0.0':
-    resolution: {integrity: sha512-mrjJwiIaVD4uD0opOskRY2vEYDreHf2irf/N3ENBlm1Lms2pnfC2QoUONz6Lew3uOmS+nGNpDBvVAwK2K2zwgg==}
+  '@juulsgaard/signal-tools@22.1.5':
+    resolution: {integrity: sha512-PXJEHeaLEtdSY+k+KuaBTGbkn/UtMtsEZPkVQ4DWXmB66nHEct68e3LfJyePv2ZZFqKgzlaeBCp9owEv5O97+w==}
     peerDependencies:
       '@angular/core': ^22.2.0
       '@juulsgaard/rxjs-tools': ~1.10.0
-      '@juulsgaard/ts-tools': ~1.9.0
+      '@juulsgaard/ts-tools': ~1.9.3
       rxjs: ^7.8.2
       typescript: ~6.0.0
 
-  '@juulsgaard/ts-tools@1.9.1':
-    resolution: {integrity: sha512-5Im2Zoe9uYVPj/5L26rMZjeFTiRPqBcUkScuR+lJ8R2y4TM0/j64Ri+FIWfBilkJZJi1NObMrwn0TRbcu3vFiQ==}
+  '@juulsgaard/ts-tools@1.9.3':
+    resolution: {integrity: sha512-qb8bf/eOKyUbFcMEmccPTrvsreY9Syq5H8OEH8ITV96IAo+H3IKq8BXUuMNa2IsJpGMicnd+VrhlMr1yRURC7w==}
     peerDependencies:
       typescript: ~6.0.0
 
@@ -2463,11 +2463,11 @@ snapshots:
     dependencies:
       '@angular/compiler': 22.2.1
       '@babel/core': 8.0.1
-      '@jridgewell/sourcemap-codec': 1.5.5
+      '@jridgewell/sourcemap-codec': 1.6.0
       chokidar: 5.0.0
       convert-source-map: 1.9.0
       reflect-metadata: 0.2.2
-      semver: 7.7.4
+      semver: 7.8.5
       tslib: 2.8.1
       yargs: 18.2.0
     optionalDependencies:
@@ -2558,7 +2558,7 @@ snapshots:
       import-meta-resolve: 4.2.0
       json5: 2.2.3
       obug: 2.2.1
-      semver: 7.7.4
+      semver: 7.8.5
 
   '@babel/generator@7.29.1':
     dependencies:
@@ -3162,22 +3162,22 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
-  '@juulsgaard/rxjs-tools@1.10.0(@juulsgaard/ts-tools@1.9.1(typescript@6.0.3))(rxjs@7.8.2)(typescript@6.0.3)':
+  '@juulsgaard/rxjs-tools@1.10.0(@juulsgaard/ts-tools@1.9.3(typescript@6.0.3))(rxjs@7.8.2)(typescript@6.0.3)':
     dependencies:
-      '@juulsgaard/ts-tools': 1.9.1(typescript@6.0.3)
+      '@juulsgaard/ts-tools': 1.9.3(typescript@6.0.3)
       rxjs: 7.8.2
       typescript: 6.0.3
 
-  '@juulsgaard/signal-tools@22.0.0(@angular/core@22.2.1(@angular/compiler@22.2.1)(rxjs@7.8.2)(zone.js@0.15.0))(@juulsgaard/rxjs-tools@1.10.0(@juulsgaard/ts-tools@1.9.1(typescript@6.0.3))(rxjs@7.8.2)(typescript@6.0.3))(@juulsgaard/ts-tools@1.9.1(typescript@6.0.3))(rxjs@7.8.2)(typescript@6.0.3)':
+  '@juulsgaard/signal-tools@22.1.5(@angular/core@22.2.1(@angular/compiler@22.2.1)(rxjs@7.8.2)(zone.js@0.15.0))(@juulsgaard/rxjs-tools@1.10.0(@juulsgaard/ts-tools@1.9.3(typescript@6.0.3))(rxjs@7.8.2)(typescript@6.0.3))(@juulsgaard/ts-tools@1.9.3(typescript@6.0.3))(rxjs@7.8.2)(typescript@6.0.3)':
     dependencies:
       '@angular/core': 22.2.1(@angular/compiler@22.2.1)(rxjs@7.8.2)(zone.js@0.15.0)
-      '@juulsgaard/rxjs-tools': 1.10.0(@juulsgaard/ts-tools@1.9.1(typescript@6.0.3))(rxjs@7.8.2)(typescript@6.0.3)
-      '@juulsgaard/ts-tools': 1.9.1(typescript@6.0.3)
+      '@juulsgaard/rxjs-tools': 1.10.0(@juulsgaard/ts-tools@1.9.3(typescript@6.0.3))(rxjs@7.8.2)(typescript@6.0.3)
+      '@juulsgaard/ts-tools': 1.9.3(typescript@6.0.3)
       rxjs: 7.8.2
       tslib: 2.8.1
       typescript: 6.0.3
 
-  '@juulsgaard/ts-tools@1.9.1(typescript@6.0.3)':
+  '@juulsgaard/ts-tools@1.9.3(typescript@6.0.3)':
     dependencies:
       typescript: 6.0.3
 
@@ -3618,7 +3618,7 @@ snapshots:
   cliui@9.0.1:
     dependencies:
       string-width: 7.2.0
-      strip-ansi: 7.1.0
+      strip-ansi: 7.2.0
       wrap-ansi: 9.0.2
 
   co@4.6.0: {}
@@ -4603,7 +4603,7 @@ snapshots:
     dependencies:
       emoji-regex: 10.6.0
       get-east-asian-width: 1.7.0
-      strip-ansi: 7.1.0
+      strip-ansi: 7.2.0
 
   string-width@8.3.0:
     dependencies:
@@ -4790,7 +4790,7 @@ snapshots:
     dependencies:
       ansi-styles: 6.2.1
       string-width: 7.2.0
-      strip-ansi: 7.1.0
+      strip-ansi: 7.2.0
 
   write-file-atomic@5.0.1:
     dependencies:

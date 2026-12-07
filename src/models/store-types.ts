@@ -5,7 +5,7 @@ import {ArrayType} from "@juulsgaard/ts-tools";
  * The signature for a Command Action
  */
 export type CommandAction<TPayload, TData> =
-  ((payload: TPayload) => Promise<TData>)
+  ((payload: TPayload) => PromiseLike<TData>)
   | ((payload: TPayload) => Observable<TData>)
   | ((payload: TPayload) => TData);
 

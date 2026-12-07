@@ -96,7 +96,7 @@ export class ActionCommand<TState, TPayload, TData> extends PayloadCommand<TStat
     this.context.startLoad(this, requestId);
 
     let state: IValueRequestState<TData> | undefined = undefined;
-    const output = requestState.writable<TData>(() => state?.cancel());
+    const output = requestState.writable<TData>({onCancel: () => state?.cancel()});
 
     const action = this.options.retries
       ? retryAction(
